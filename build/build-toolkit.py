@@ -61,7 +61,7 @@ HELP = '  <section class="help">'
 
 def nav(i):
     return (f'  <nav class="crumbs" aria-label="Trial tools">'
-            f'<a href="index.html">← All trial tools</a>'
+            f'<a href="index.html" target="_blank" rel="noopener">← All trial tools</a>'
             f'<span>Step {i + 1} of {len(TOOLS)}</span></nav>\n')
 
 
@@ -70,11 +70,11 @@ def next_step(i):
         n = TOOLS[i + 1]
         return (f'  <aside class="nextstep">\n'
                 f'    <p><b>Next step: {html.escape(n["title"])}.</b> {html.escape(n.get("arrive", ARRIVE), quote=False)}</p>\n'
-                f'    <a href="{n["out"]}">Open {html.escape(n["title"])} →</a>\n'
+                f'    <a href="{n["out"]}" target="_blank" rel="noopener">Open {html.escape(n["title"])} →</a>\n'
                 f'  </aside>\n')
     return ('  <aside class="nextstep">\n'
             f'    <p><b>{html.escape(LAST_STEP[0], quote=False)}</b> {html.escape(LAST_STEP[1], quote=False)}</p>\n'
-            '    <a href="index.html">Back to all trial tools</a>\n'
+            '    <a href="index.html" target="_blank" rel="noopener">Back to all trial tools</a>\n'
             '  </aside>\n')
 
 
@@ -102,11 +102,11 @@ def card(i, t):
     return f"""      <li class="tool">
         <span class="num" aria-hidden="true">{i + 1}</span>
         <div class="body">
-          <h3><a href="{t['out']}">{html.escape(t['title'])}</a></h3>
+          <h3><a href="{t['out']}" target="_blank" rel="noopener">{html.escape(t['title'])}</a></h3>
           <p>{html.escape(t['does'])}</p>
           <p class="gives">{t.get('label', 'Adds')}: {html.escape(t['gives'])}</p>
         </div>
-        <a class="open" href="{t['out']}" aria-label="Open {html.escape(t['title'])}">Open →</a>
+        <a class="open" href="{t['out']}" target="_blank" rel="noopener" aria-label="Open {html.escape(t['title'])}">Open →</a>
       </li>"""
 
 
